@@ -230,7 +230,9 @@ Never run a pump dry to test this. Do it again after the pump or a capacitor was
 | K2 sticks | A stop from the page still works, and `not_obeyed` can't see the fault. **After a short press of the red button the pump can start again for up to a second,** until K1 lets go, so **hold the button for 2 seconds, and turn the selector to Off**. Test K2 once a year (below) |
 | **K1's contact sticks** | **A stop by radio does nothing.** The unit reports `not_obeyed`. The red button, the selector and the isolator still work. After that the page can't start the pump until the selector was turned. **Don't turn it back to Remote before an electrician has changed K1** |
 | **The Local contact of the selector sticks** | **Neither the selector nor a stop by radio stops the pump, and the green button starts it in every position.** The red button, F1, KV, LL and the isolator still work. The unit reports `not_obeyed` when a stop fails. Test it once a year (below) |
-| **The contactor itself sticks** | **Nothing but the isolator or breaker stops the pump.** The unit reports `not_obeyed` |
+| **The green button or the contactor's holding contact sticks** | **On Local the pump starts by itself:** when somebody turns the selector to Local, when the red button is let go, and when the power, the water or the voltage comes back. On Remote it starts only with an order. Test it once a year (below) |
+| **A control wire behind the red button touches a live wire** | **The pump can start by itself, and in the worst place only the isolator stops it.** The red button, the emergency stop, the overload relay, KV, LL and the selector may do nothing any more. Lock the isolator until the wire is repaired. **Lead all wires behind the red button apart from those that are always live.** The tests of the red button, when fitting and later, show it |
+| **The contactor itself sticks** | **Nothing but the isolator or breaker stops the pump.** The unit reports `not_obeyed`. It does that only after a stop from the page or by itself, with the selector left on Remote. If the pump runs on after the red button or on Off, no alarm comes. **Lock the isolator until the contactor has been changed: when it is switched on again, the pump runs at once.** |
 | **One or two of its three poles stick** | The pump stops, because all three are in one line, and **nobody notices, but the pump's wires can still be live.** That is why the isolator comes first. Test it once a year (below) |
 | The wire at M breaks while the pump runs | The unit stops it, and reports `not_obeyed` if the clamp still sees current |
 | Somebody turns the selector to Remote while the page has no order | Nothing starts |
@@ -290,20 +292,20 @@ Finish all the soldering before the LiPo cell goes in.
 
 ## Testing it on the table
 
-**Do this before any electrician comes.** You need the 24 V supply, two 24 V relays as K1 and K2, and four switches from 24 to R, M, T and V. No mains.
+**Do this before any electrician comes.** You need the 24 V supply, two 24 V relays as K1 and K2, and four switches from 24 to R, M, T and V. Feed all four switches by **one** wire from 24, because one test takes it out. No mains.
 
 **Whenever K1 lets go, open M within a second,** as a contactor would, unless the table says otherwise. If you are later than 2 seconds, the unit asks for a turn of the selector (R open for 2 seconds) before the next start.
 
 | Do this | It should |
 |---|---|
-| Close R, T and V, open M, and press Start on the page | refuse: the pump has to rest for 5 minutes after the unit starts. **Set `rest_s` to 60 for these tests, and back to 300 after them** |
+| Close R, T and V, and open M. Press the XIAO's reset button, wait until the page hears the unit, and press Start within the first minute | refuse: the pump has to rest for 5 minutes after the unit starts. **Set `rest_s` to 60 for these tests, and back to 300 after them** |
 | Press Start after a minute | pull K1, then K2 for under a second. If you don't close M within 5 seconds, K1 lets go, the page shows `not_obeyed`, and a new start is refused |
 | Open R for 2 seconds and close it. Start again after the rest, and close M | keep K1 and report `running` |
 | Press Stop | drop K1 at once. Open M |
 | While it runs, open R | drop K1, and stay off when you close it again |
 | While it runs, open V and right after it M (no water) | drop K1 and report `supply_fault`. Close V again: it stays off, and a start from the page works after the rest |
 | While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have closed T again and then opened R for 2 seconds |
-| Lock it like that again. Then open R, M, T and V together for 5 seconds (a loose 24 V wire), and close all but M again | still refuse a start until you have opened R alone for 2 seconds |
+| Lock it like that again. With M open, take out the one wire that feeds the four switches for 5 seconds, and put it back (a loose 24 V wire) | still refuse a start until you have opened R alone for 2 seconds |
 | While it runs, leave M closed and press Stop. Wait 6 seconds, then open M (K1 stuck, and somebody at the red button) | report `not_obeyed`, and refuse a start until you have opened R for 2 seconds |
 | While it runs, pull the 24 V | drop K1, and report `mains_on` = 0 from the battery |
 | While it runs, switch the receiver off | drop K1 after 15 minutes. Set `link_loss_min` to 3 for this test, and back again |
@@ -318,20 +320,20 @@ Finish all the soldering before the LiPo cell goes in.
 1. The electrician switches the supply off, locks it and proves it dead. If there is an old pump panel, its capacitors are discharged too.
 2. Screw the case to the wall with **all four** screws, cables downward. Lay both cables in their grooves, and screw a cable bar down on each until it can't be pulled through. The clamp's thin lead comes in through the small hole between them. A cable tie through the tunnel under it holds it.
 3. The panel is built and wired as in the diagram. The 24 V wires stay apart from the mains wires, in their own sleeve or duct. The electrician checks with the data sheets that mains and 24 V have protective separation inside K1 to K4, S1 and KM.
-   With a meter and no power, S1's four contacts are checked in all three positions: Local closes only 13-14, Remote closes the other three, Off closes none.
+   With a meter and no power, S1's four contacts are checked in all three positions: Local closes only 13-14, Remote closes the other three, Off closes none. With S1 on Off, the green button's two terminals are open until it is pressed.
 4. F1 is set to the current on the motor's plate, never above it. KV's delay is set longer than the pump takes to start, because starting pulls the voltage down.
 5. The electrician tests the protection: live and neutral are not swapped, the earth is good from the pump and the box to the supply, the pump and its cable have good insulation, and the earth-leakage protection trips by its button and with a tester.
 6. The warning signs go on the pump, the panel and the well.
-7. **Take the pump's wires off and insulate their ends,** and then try the control circuit on Local, Off and Remote: green, red, F1's test button, emergency stop, LL's and KV's contact, start and stop from the page. The green button must do nothing on Off, and nothing on Remote while the page has not started the pump. **On Local, bridge R to 24 and press Start on the page: K1 and K2 pull, and the contactor must not.** Take the bridge out.
+7. **Take the pump's wires off and insulate their ends,** and then try the control circuit on Local, Off and Remote: green, red, F1's test button, emergency stop, LL's and KV's contact, start and stop from the page. The green button must do nothing on Off, and nothing on Remote while the page has not started the pump. **On Local, press red and let go: the contactor must stay out until green is pressed.** Then, **on Local, bridge R to 24 and press Start on the page: K1 and K2 pull, and the contactor must not.** Take the bridge out.
 8. Connect the pump. Start it on Local first, and compare the current with the plate. **If it hums and doesn't turn, press the red button within a second or two.** If the electrician can measure it safely, check that the start capacitor's current stops after the start.
-9. On Remote with the pump running, press the red button, and then F1's test button. Each has to stop it.
+9. On Remote with the pump running, press the red button. The pump has to stop, and stay off when you let go. Then wait 3 seconds, turn the selector to Off for 2 seconds and back to Remote, and start again from the page after the rest, because the second test proves nothing on a pump that is already off. Press F1's test button: the pump has to stop, and the page has to show **`tripped`**. Reset F1, and turn the selector to Off and back.
 10. Do the steps under [Dry running](#dry-running).
 
 **Before you turn the selector from Remote to Local, stop the pump.** Turned quickly, the contactor may not drop out, and the pump runs on without the unit's limits.
 
 Press the test button of the earth-leakage protection every few months, as its maker says.
 
-**Once a year,** by the electrician: repeat steps 5 and 9. With the pump stopped, press the green button with the selector on Off, and then on Remote: the pump must not start. Then, with the pump stopped by the page and the selector on Remote,
+**Once a year,** by the electrician: repeat steps 5 and 9. With the pump stopped, press the green button with the selector on Off, and then on Remote: the pump must not start. Turn the selector to Local, press the red button and let go: the pump must stay off until green is pressed. Then, with the pump stopped by the page and the selector on Remote,
 
 - take the unit's 24 V supply off, and check that K1 and K2 are open.
 - isolate, lock off, prove dead and discharge, and measure that **each of KM's three poles** is open.
