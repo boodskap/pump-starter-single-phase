@@ -220,7 +220,9 @@ Never run a pump dry to test this. Do it again after the pump or a capacitor was
 | A short dip in the mains drops the contactor | The unit can take it for the red button or a trip, and then somebody has to go there. Where that happens often, a supply that holds the control circuit through dips is one for the electrician to plan |
 | Somebody presses the red button and switches the isolator off within 2 seconds | It looks like a power cut. When the power is back, the pump stays off, but the page, or a rule by itself, can start it. **So lock the isolator, and turn the selector to Off before you go near the pump** |
 | Power cut and return | Stays off until a new order. The unit reports the cut from its battery. A rule can start the pump again after the rest |
-| Overload relay trips and resets itself | Stays off until the selector was turned. Set the overload relay to **manual** reset all the same |
+| Overload relay trips and resets itself | Stays off until the selector was turned away from Remote for a second, **with the overload relay already reset**. Set the overload relay to **manual** reset all the same |
+| The 24 V wire to all the panel's contacts is loose | K1 lets go and stays off. What was locked stays locked, because the selector only counts while T and V are closed |
+| **Only the wire at R is loose** | K1 lets go too. But the unit takes that for the selector, so after a second it releases a lock. **Have a panel that stops now and then for no reason looked at, with the isolator locked** |
 | The start switch in the capacitor box sticks | The current stays high and F1 has to trip. The unit has no check of its own for this |
 | A short circuit in the pump, its cable or a capacitor | Only Q0 clears it. KM can weld from it, so the electrician checks KM before power comes back |
 | A capacitor fails | The motor hums and doesn't turn, or runs hot. The unit sees current and says `running`. F1 has to trip |
@@ -300,7 +302,8 @@ Finish all the soldering before the LiPo cell goes in.
 | Press Stop | drop K1 at once. Open M |
 | While it runs, open R | drop K1, and stay off when you close it again |
 | While it runs, open V and right after it M (no water) | drop K1 and report `supply_fault`. Close V again: it stays off, and a start from the page works after the rest |
-| While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have opened R for 2 seconds |
+| While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have closed T again and then opened R for 2 seconds |
+| Lock it like that again. Then open R, M, T and V together for 5 seconds (a loose 24 V wire), and close all but M again | still refuse a start until you have opened R alone for 2 seconds |
 | While it runs, leave M closed and press Stop. Wait 6 seconds, then open M (K1 stuck, and somebody at the red button) | report `not_obeyed`, and refuse a start until you have opened R for 2 seconds |
 | While it runs, pull the 24 V | drop K1, and report `mains_on` = 0 from the battery |
 | While it runs, switch the receiver off | drop K1 after 15 minutes. Set `link_loss_min` to 1 for this test, and back again |
