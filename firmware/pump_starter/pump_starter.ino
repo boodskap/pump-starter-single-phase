@@ -38,6 +38,9 @@ bool mainsOn() { return NRF_POWER->USBREGSTATUS & POWER_USBREGSTATUS_VBUSDETECT_
 // after this many readings, 10 ms apart, and SUPPLY is always seen first.
 constexpr int OPEN_READINGS = 15;
 
+// sensor_node.h asks: a weak battery must not make the unit report seldom or stop listening while the 24 V is there
+bool supplied() { return mainsOn(); }
+
 // ---------- The motor task ----------
 
 void motorTask(void*) {

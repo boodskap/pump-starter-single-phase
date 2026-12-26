@@ -214,6 +214,12 @@ int main() {
   while (p.charge > 0.4) { p.charge *= 1 - 1 / 480.0; held++; }
   CHECK(held < 1000);
 
+  // A weak battery matters only without the 24 V
+  fakePower.USBREGSTATUS = 0;
+  CHECK(!supplied());
+  fakePower.USBREGSTATUS = 1;
+  CHECK(supplied());
+
   printf("%d checks of the sketch, %d failed\n", done, bad);
   return bad != 0;
 }
