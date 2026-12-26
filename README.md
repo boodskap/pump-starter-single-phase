@@ -227,6 +227,7 @@ Never run a pump dry to test this. Do it again after the pump or a capacitor was
 | The clamp's wire breaks | The unit reports `sensor_fault` if `normal_ma` is set, and goes on **without its check for running dry** |
 | K2 sticks | A stop from the page still works, and `not_obeyed` can't see the fault. **After a short press of the red button the pump can start again for up to a second,** until K1 lets go, so **hold the button for 2 seconds, and turn the selector to Off**. Test K2 once a year (below) |
 | **K1's contact sticks** | **A stop by radio does nothing.** The unit reports `not_obeyed`. The red button, the selector and the isolator still work. After that the page can't start the pump until the selector was turned. **Don't turn it back to Remote before an electrician has changed K1** |
+| **The Local contact of the selector sticks** | **Neither the selector nor a stop by radio stops the pump, and the green button starts it in every position.** The red button, F1, KV, LL and the isolator still work. The unit reports `not_obeyed` when a stop fails. Test it once a year (below) |
 | **The contactor itself sticks** | **Nothing but the isolator or breaker stops the pump.** The unit reports `not_obeyed` |
 | **One or two of its three poles stick** | The pump stops, because all three are in one line, and **nobody notices, but the pump's wires can still be live.** That is why the isolator comes first. Test it once a year (below) |
 | The wire at M breaks while the pump runs | The unit stops it, and reports `not_obeyed` if the clamp still sees current |
@@ -289,6 +290,8 @@ Finish all the soldering before the LiPo cell goes in.
 
 **Do this before any electrician comes.** You need the 24 V supply, two 24 V relays as K1 and K2, and four switches from 24 to R, M, T and V. No mains.
 
+**Whenever K1 lets go, open M within a second,** as a contactor would, unless the table says otherwise. If you are later than 2 seconds, the unit asks for a turn of the selector (R open for 2 seconds) before the next start.
+
 | Do this | It should |
 |---|---|
 | Close R, T and V, open M, and press Start on the page | refuse: the pump has to rest for 5 minutes after the unit starts. **Set `rest_s` to 60 for these tests, and back to 300 after them** |
@@ -316,7 +319,7 @@ Finish all the soldering before the LiPo cell goes in.
 4. F1 is set to the current on the motor's plate, never above it. KV's delay is set longer than the pump takes to start, because starting pulls the voltage down.
 5. The electrician tests the protection: live and neutral are not swapped, the earth is good from the pump and the box to the supply, the pump and its cable have good insulation, and the earth-leakage protection trips by its button and with a tester.
 6. The warning signs go on the pump, the panel and the well.
-7. **Take the pump's wires off and insulate their ends,** and then try the control circuit on Local, Off and Remote: green, red, F1's test button, emergency stop, LL's and KV's contact, start and stop from the page. **On Local, bridge R to 24 and press Start on the page: K1 and K2 pull, and the contactor must not.** Take the bridge out.
+7. **Take the pump's wires off and insulate their ends,** and then try the control circuit on Local, Off and Remote: green, red, F1's test button, emergency stop, LL's and KV's contact, start and stop from the page. The green button must do nothing on Off, and nothing on Remote while the page has not started the pump. **On Local, bridge R to 24 and press Start on the page: K1 and K2 pull, and the contactor must not.** Take the bridge out.
 8. Connect the pump. Start it on Local first, and compare the current with the plate. **If it hums and doesn't turn, press the red button within a second or two.** If the electrician can measure it safely, check that the start capacitor's current stops after the start.
 9. On Remote with the pump running, press the red button, and then F1's test button. Each has to stop it.
 10. Do the steps under [Dry running](#dry-running).
@@ -325,7 +328,7 @@ Finish all the soldering before the LiPo cell goes in.
 
 Press the test button of the earth-leakage protection every few months, as its maker says.
 
-**Once a year,** by the electrician: repeat steps 5 and 9. Then, with the pump stopped by the page and the selector on Remote,
+**Once a year,** by the electrician: repeat steps 5 and 9. With the pump stopped, press the green button with the selector on Off, and then on Remote: the pump must not start. Then, with the pump stopped by the page and the selector on Remote,
 
 - take the unit's 24 V supply off, and check that K1 and K2 are open.
 - isolate, lock off, prove dead and discharge, and measure that **each of KM's three poles** is open.
