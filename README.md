@@ -4,6 +4,10 @@ Starts and stops a 230 V single-phase water pump from a web page, by LoRa radio:
 
 ![Cutaway of the control unit on a wall above the pump panel, with its battery, control board and cables](docs/images/cutaway.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and is tested on a computer against a pretend panel, but nothing has been printed, wired or run on real boards or a real pump yet. Have someone qualified check the design, the circuit board and the wiring before you use it.
 
@@ -242,9 +246,7 @@ Never run a pump dry to test this. Do it again after the pump or a capacitor was
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#single-phase-pump-starter).
 
 This product needs its circuit board. The permit circuit is too important for a perfboard version, so we don't give one.
 
