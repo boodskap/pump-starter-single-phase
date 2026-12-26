@@ -1,0 +1,297 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "board": "pcb",
+  "panel_bar": "teal",
+  "supply_bar": "teal"
+ },
+ "cutaway": {
+  "cut": [
+   "lid",
+   "pack",
+   "case"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 20.6,
+   "remove": "+"
+  },
+  "turn": {
+   "z": 180,
+   "x": 90
+  },
+  "view": [
+   0.45,
+   -1,
+   0.35
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     330,
+     390,
+     6
+    ],
+    "at": [
+     4,
+     150,
+     -3.1
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "cable_a",
+    "cylinder": [
+     3.2,
+     76
+    ],
+    "axis": "y",
+    "at": [
+     -17.1,
+     150,
+     8
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_b",
+    "cylinder": [
+     3,
+     76
+    ],
+    "axis": "y",
+    "at": [
+     22,
+     150,
+     8
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_c",
+    "cylinder": [
+     1.7,
+     76
+    ],
+    "axis": "y",
+    "at": [
+     2.4,
+     150,
+     8
+    ],
+    "look": "rubber"
+   },
+   {
+    "name": "panel",
+    "box": [
+     150,
+     112,
+     60
+    ],
+    "at": [
+     -4,
+     242,
+     30
+    ],
+    "look": "grey",
+    "round": 3
+   },
+   {
+    "name": "green",
+    "cylinder": [
+     8,
+     6
+    ],
+    "axis": "z",
+    "at": [
+     34,
+     258,
+     62
+    ],
+    "look": "green"
+   },
+   {
+    "name": "red",
+    "cylinder": [
+     8,
+     6
+    ],
+    "axis": "z",
+    "at": [
+     8,
+     258,
+     62
+    ],
+    "look": "red"
+   },
+   {
+    "name": "knob",
+    "cylinder": [
+     10,
+     6
+    ],
+    "axis": "z",
+    "at": [
+     -32,
+     258,
+     62
+    ],
+    "look": "black"
+   },
+   {
+    "name": "knob_bar",
+    "box": [
+     5,
+     18,
+     8
+    ],
+    "at": [
+     -32,
+     258,
+     67
+    ],
+    "look": "white",
+    "round": 1
+   },
+   {
+    "name": "isolator",
+    "box": [
+     26,
+     20,
+     8
+    ],
+    "at": [
+     21,
+     216,
+     62
+    ],
+    "look": "orange",
+    "round": 2
+   },
+   {
+    "name": "motor_cable",
+    "cylinder": [
+     4.5,
+     60
+    ],
+    "axis": "y",
+    "at": [
+     -40,
+     326,
+     14
+    ],
+    "look": "black"
+   },
+   {
+    "name": "mains_cable",
+    "cylinder": [
+     4.5,
+     60
+    ],
+    "axis": "y",
+    "at": [
+     36,
+     326,
+     14
+    ],
+    "look": "dark"
+   }
+  ],
+  "labels": {
+   "board": [
+    "Control board",
+    "takes the radio boards"
+   ],
+   "panel_bar": [
+    "Cable bars",
+    "grip both cables"
+   ],
+   "cell": [
+    "LiPo battery",
+    "only for the radio"
+   ],
+   "cable_c": [
+    "Current clamp",
+    "its own thin lead"
+   ],
+   "cable_a": [
+    "Panel cable",
+    "24 V only"
+   ],
+   "panel": [
+    "Bought pump panel",
+    "contactor, relays, 24 V supply"
+   ],
+   "knob": [
+    "Selector",
+    "Local, Off, Remote"
+   ],
+   "isolator": [
+    "Isolator",
+    "with a padlock"
+   ],
+   "motor_cable": [
+    "To the pump",
+    "by its capacitor box"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "lid",
+   "pack",
+   [
+    "charger",
+    "cell"
+   ],
+   "cover",
+   [
+    "panel_bar",
+    "supply_bar"
+   ],
+   "board",
+   "case"
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "pack": [
+    "Pack shell",
+    "printed, snaps out"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh",
+    "r"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed, holds the contacts"
+   ],
+   "panel_bar": [
+    "Two cable bars",
+    "printed, grip the cables"
+   ],
+   "board": [
+    "Control board",
+    "XIAO nRF52840, Wio-SX1262"
+   ],
+   "case": [
+    "Case",
+    "printed, four wall screws"
+   ]
+  }
+ }
+}
