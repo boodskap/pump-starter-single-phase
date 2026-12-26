@@ -52,8 +52,8 @@ static const sensorlink::Item PRODUCT_SETTINGS[] = {
 // The current clamp: amperes in the wire for 1 V at its output. An SCT-013-030 gives 1 V at 30 A.
 constexpr float CLAMP_AMPS_PER_VOLT = 30.0f;
 
-// After the red button or a trip of the overload relay, the page can't start the motor before somebody
-// has turned the selector at the motor away from Remote and back. Keep this on.
+// After the red button, a trip of the overload relay, or a start or stop that was not obeyed, the page
+// can't start the motor before somebody has turned the selector at the motor away from Remote and back. Keep this on.
 constexpr bool RESET_AT_MOTOR = true;
 
 // It listens between its reports, so it looks for an order this often.

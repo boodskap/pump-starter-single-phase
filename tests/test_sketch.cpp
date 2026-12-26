@@ -21,7 +21,7 @@ static int bad = 0, done = 0;
 // through relay K4, open the unit's SUPPLY input `lateMs` after the contactor has opened.
 struct Panel {
   bool remote = true, healthy = true, supply = true, welded = false, redButton = false, on = false;
-  bool radioBusy = false, clampOff = false, receiver = true;
+  bool radioBusy = false, clampOff = false, wireLoose = false, receiver = true;
   double amps = 8;
   double charge = 0;  // of the capacitor behind the permit pin, 0 to 1
   uint8_t lastPermit = 0;
@@ -31,6 +31,14 @@ struct Panel {
 
 int16_t fakeClamp() {
   if (p.clampOff) return 0;
+  if (p.wireLoose) {  // picks up mains, until the chip's own resistor pulls it down
+    if (fakeAdc.CH[0].CONFIG & 1) return 5;
+    return int16_t((1.65 + 0.6 * sin(2 * M_PI * 50 * fakeTicks / 1024.0)) * 4096 / 3.6);
+  }
+  if (p.on && p.amps > 60) {  // far too much: the protection diodes cut it off below, and the middle rises
+    const double v = 2.4 + p.amps / 30 * 1.41421356 * sin(2 * M_PI * 50 * fakeTicks / 1024.0);
+    return int16_t((v < -0.5 ? 0 : v > 3.6 ? 3.6 : v < 0 ? 0 : v) * 4095 / 3.6);
+  }
   const double t = fakeTicks / 1024.0, volts = p.on ? p.amps / 30 * 1.41421356 * sin(2 * M_PI * 50 * t) : 0;
   return int16_t((1.65 + volts) * 4096 / 3.6);
 }
@@ -173,6 +181,13 @@ int main() {
   // A clamp that is not plugged in is a fault, and doesn't stop the motor
   p.clampOff = true;
   play({{61000, [] { ask(kStart); }}, {90000, [] { CHECK(p.on); CHECK(value(kSensorFault) == 1); CHECK(value(kCurrent) == -999); ask(kStop); p = Panel(); }}, {90600, [] {}}});
+
+  p.wireLoose = true;
+  play({{5000, [] { CHECK(!control.running()); CHECK(value(kSensorFault) == 1); CHECK(value(kCurrent) == -999); }}, {61000, [] { ask(kStart); }},
+        {90000, [] { CHECK(p.on); CHECK(value(kSensorFault) == 1); ask(kStop); p = Panel(); }}, {90600, [] {}}});
+
+  // Far more current than the clamp is made for is still a current
+  play({{61000, [] { ask(kStart); p.amps = 100; }}, {70000, [] { CHECK(p.on); CHECK(value(kSensorFault) == 0); CHECK(value(kCurrent) > 20000); ask(kStop); p = Panel(); }}, {70600, [] {}}});
 
   // How long the motor is still held after the program stops changing the pin
   p.charge = 1;

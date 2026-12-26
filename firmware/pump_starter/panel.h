@@ -81,16 +81,34 @@ class Clamp {
     squares_ = 0;
     n_ = 0;
     ready_ = true;
+    lookForBrokenWire();
   }
   bool ready() const { return ready_; }
-  // Outside this band the plug is off, or something is wired wrongly
-  bool plausible() const { return ready_ && middle_ > 1.4f && middle_ < 1.9f; }
+  // Outside this band a wire is off, or something is wired wrongly. Only a current far above the clamp's
+  // range also lifts the middle, because the protection diodes cut its lower half off. That one is real.
+  bool plausible() const {
+    return ready_ && !broken() && middle_ > 1.4f && (middle_ < 1.9f || amps_ > CLAMP_AMPS_PER_VOLT / 2);
+  }
   uint32_t milliamps() const { return uint32_t(amps_ * 1000 + 0.5f); }
 
  private:
+  bool broken() const { return opens_ >= 3; }
+
+  // A wire that ends in the air can pick up a voltage that looks like a current. So the chip's own weak
+  // resistor pulls at the input for a moment: a clamp holds its voltage, a loose wire falls to nothing.
+  // The mains swing meanwhile, so one result is not enough.
+  void lookForBrokenWire() {
+    int16_t before, after = 0;
+    if (!convert(before) || before < kEnoughToTell) return;
+    for (int i = 0; i < 8; i++)
+      if (!convert(after, true)) return;
+    if (after > before / 2) opens_ = 0;
+    else if (opens_ < 3) opens_++;
+  }
+
   // Straight to the converter. The battery is read elsewhere with analogRead(), which switches the
   // converter on for each reading, so while it is on this one is left out.
-  static bool convert(int16_t& raw) {
+  static bool convert(int16_t& raw, bool pull = false) {
     if (NRF_SAADC->ENABLE) return false;
     static volatile int16_t result;
     NRF_SAADC->RESOLUTION = SAADC_RESOLUTION_VAL_12bit;
@@ -99,7 +117,8 @@ class Clamp {
     NRF_SAADC->CH[0].PSELP = SAADC_CH_PSELP_PSELP_AnalogInput0;  // D0 is P0.02
     NRF_SAADC->CH[0].CONFIG = (SAADC_CH_CONFIG_GAIN_Gain1_6 << SAADC_CH_CONFIG_GAIN_Pos) |
                               (SAADC_CH_CONFIG_REFSEL_Internal << SAADC_CH_CONFIG_REFSEL_Pos) |
-                              (SAADC_CH_CONFIG_TACQ_10us << SAADC_CH_CONFIG_TACQ_Pos);
+                              ((pull ? SAADC_CH_CONFIG_TACQ_40us : SAADC_CH_CONFIG_TACQ_10us) << SAADC_CH_CONFIG_TACQ_Pos) |
+                              ((pull ? SAADC_CH_CONFIG_RESP_Pulldown : SAADC_CH_CONFIG_RESP_Bypass) << SAADC_CH_CONFIG_RESP_Pos);
     NRF_SAADC->RESULT.PTR = reinterpret_cast<uintptr_t>(&result);
     NRF_SAADC->RESULT.MAXCNT = 1;
     NRF_SAADC->ENABLE = 1;
@@ -123,6 +142,8 @@ class Clamp {
     return false;
   }
 
+  static constexpr int16_t kEnoughToTell = 1000;  // 0.88 V
+  int opens_ = 0;
   int64_t sum_ = 0, squares_ = 0;
   int n_ = 0;
   float middle_ = 0, amps_ = 0;

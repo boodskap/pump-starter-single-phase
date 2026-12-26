@@ -69,6 +69,8 @@ About **₹5,000** for the unit and **₹15,000 to ₹20,000** for the panel, wi
 | Screws: 4 pan head M2 × 5 (board), 4 pan head M2.5 × 10 (cable bars), 3 pan head M2.5 × 8 (pack's cover), 4 countersunk M2.5 × 8 (lid), 4 pan head wall screws 4 mm thick, with plugs | 50 (est.) |
 | About 100 g of PETG or ASA filament | 110 (est.) |
 
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
+
 **In the pump panel, bought and fitted by the electrician**
 
 **The motor's plate decides the sizes.** Write down its current, voltage and capacitor values first. The largest pump this plan is meant for has 20 A on its plate, which is roughly 3 HP.
@@ -93,8 +95,8 @@ About **₹5,000** for the unit and **₹15,000 to ₹20,000** for the panel, wi
 | K3 "no trip" and K4 "voltage and water good" | two relays with a **230 V AC coil**, reinforced insulation between coil and contacts, one changeover pole that also switches 24 V DC at 5 mA well (gold-plated or bifurcated contacts) | 1,000 (est.) |
 | KV, voltage relay | single-phase, under- and over-voltage, contact closed while the voltage is good, with an adjustable delay. Its lower limit is set above the voltage at which KM, K3 and K4 surely pull in (often 85% of 230 V, so about 200 V) and within what the pump's maker allows. Below that KM can chatter and burn, and the pump runs hot | 1,000 (est.) |
 | LL, dry-running relay | see [Dry running](#dry-running). Contact closed while there is water, **also while the pump is off** | 1,500 (est.) |
-| 24 V DC supply | certified, isolated output (SELV), DIN rail, **0.3 to 1 A**, such as Mean Well HDR-15-24 ([DigiKey India](https://www.digikey.in/en/products/filter/industrial-din-rail-power-supplies/1064), ₹1,110 before tax) | 1,310 |
-| F2 for the control circuit, and a breaker for the 24 V supply and the relays | 2 A for F2. The other one as the supply's maker says | 300 (est.) |
+| 24 V DC supply | certified, isolated output (SELV), DIN rail, **0.3 to 1 A**, such as Mean Well HDR-15-24 ([DigiKey India](https://www.digikey.in/en/products/filter/industrial-din-rail-power-supplies/1064), ₹1,110 before tax). Fed **between the isolator and the contactor, never from before the isolator**, so that the isolator makes the whole panel dead | 1,310 |
+| F2 for the control circuit, and a breaker for the 24 V supply and the relays | 2 A for F2, and never more than the data sheets of K1, K2, S1, F1 and the buttons allow for their contacts: behind a bigger one, a contact can stay welded after a short. The other one as the supply's maker says | 300 (est.) |
 | Eight-core cable, 6 to 6.5 mm thick outside, 0.2 mm² or more per core, and a two-core cable of the same thickness | at most 10 m | 400 (est.) |
 
 KV and LL are strongly advised. Where the voltage is often low, KV is a must, and where the well can run dry, LL is. If one is missing, its two wires are joined. If both are missing, K4 goes too, and terminal V gets a bridge to 24.
@@ -216,12 +218,14 @@ Never run a pump dry to test this. Do it again after the pump or a capacitor was
 | Dry, and no LL is fitted | Only the current and the longest run can stop it, and **the current may miss it** |
 | Somebody presses the red button and the page says Start | Refused until the selector was turned away from Remote and back. A press while the pump is off can't be seen, unless it is still held when the page says Start: then nothing starts, and the page is locked out too |
 | A short dip in the mains drops the contactor | The unit can take it for the red button or a trip, and then somebody has to go there. Where that happens often, a supply that holds the control circuit through dips is one for the electrician to plan |
+| Somebody presses the red button and switches the isolator off within 2 seconds | It looks like a power cut. When the power is back, the pump stays off, but the page, or a rule by itself, can start it. **So lock the isolator, and turn the selector to Off before you go near the pump** |
 | Power cut and return | Stays off until a new order. The unit reports the cut from its battery. A rule can start the pump again after the rest |
 | Overload relay trips and resets itself | Stays off until the selector was turned. Set the overload relay to **manual** reset all the same |
 | The start switch in the capacitor box sticks | The current stays high and F1 has to trip. The unit has no check of its own for this |
 | A short circuit in the pump, its cable or a capacitor | Only Q0 clears it. KM can weld from it, so the electrician checks KM before power comes back |
 | A capacitor fails | The motor hums and doesn't turn, or runs hot. The unit sees current and says `running`. F1 has to trip |
-| K2 sticks | A stop from the page still works, and `not_obeyed` can't see the fault. **After a short press of the red button the pump can start again for up to a second,** until K1 lets go, so hold the button for two seconds. Test K2 once a year (below) |
+| The clamp's wire breaks | The unit reports `sensor_fault` if `normal_ma` is set, and goes on **without its check for running dry** |
+| K2 sticks | A stop from the page still works, and `not_obeyed` can't see the fault. **After a short press of the red button the pump can start again for up to a second,** until K1 lets go, so **hold the button for 2 seconds, and turn the selector to Off**. Test K2 once a year (below) |
 | **K1's contact sticks** | **A stop by radio does nothing.** The unit reports `not_obeyed`. The red button, the selector and the isolator still work. After that the page can't start the pump until the selector was turned. **Don't turn it back to Remote before an electrician has changed K1** |
 | **The contactor itself sticks** | **Nothing but the isolator or breaker stops the pump.** The unit reports `not_obeyed` |
 | **One or two of its three poles stick** | The pump stops, because all three are in one line, and **nobody notices, but the pump's wires can still be live.** That is why the isolator comes first. Test it once a year (below) |
@@ -312,7 +316,7 @@ Finish all the soldering before the LiPo cell goes in.
 4. F1 is set to the current on the motor's plate, never above it. KV's delay is set longer than the pump takes to start, because starting pulls the voltage down.
 5. The electrician tests the protection: live and neutral are not swapped, the earth is good from the pump and the box to the supply, the pump and its cable have good insulation, and the earth-leakage protection trips by its button and with a tester.
 6. The warning signs go on the pump, the panel and the well.
-7. **With the pump's wires off,** try the control circuit on Local, Off and Remote: green, red, F1's test button, emergency stop, LL's and KV's contact, start and stop from the page. **On Local, bridge R to 24 and press Start on the page: K1 and K2 pull, and the contactor must not.** Take the bridge out.
+7. **Take the pump's wires off and insulate their ends,** and then try the control circuit on Local, Off and Remote: green, red, F1's test button, emergency stop, LL's and KV's contact, start and stop from the page. **On Local, bridge R to 24 and press Start on the page: K1 and K2 pull, and the contactor must not.** Take the bridge out.
 8. Connect the pump. Start it on Local first, and compare the current with the plate. **If it hums and doesn't turn, press the red button within a second or two.** If the electrician can measure it safely, check that the start capacitor's current stops after the start.
 9. On Remote with the pump running, press the red button, and then F1's test button. Each has to stop it.
 10. Do the steps under [Dry running](#dry-running).
@@ -358,7 +362,7 @@ Press the test button of the earth-leakage protection every few months, as its m
 | `not_obeyed` | the pump did not start or stop as told. **Send an electrician.** It stays until a new start works, or the selector was turned |
 | `running_dry` | stopped because the current was far too low |
 | `refused` | why the last start was refused, as a [number](https://github.com/boodskap/lora-receiver/blob/main/protocol/PROTOCOL.md#orders-to-motor-units) |
-| `sensor_fault` | the unit can't read its inputs, or the clamp doesn't work although `normal_ma` is set |
+| `sensor_fault` | the unit can't read its inputs, or the clamp's wire is broken although `normal_ma` is set. Without `normal_ma`, a missing `current` tells the same |
 | `current`, `run_time`, `starts_24h` | amperes in one wire, minutes of this or the last run, starts in the last 24 hours |
 | `mains_on` | the unit's 24 V supply is there |
 
@@ -383,7 +387,7 @@ It is there to report a power cut. With the supply connected, the XIAO keeps a f
 - **A pump that is started by hand on Local** runs without the unit's limits: no rest, no longest run, and no check of the current. Only F1, KV and LL watch it.
 - **It doesn't know how full the tank is.** Only a rule with a [tank sensor](https://github.com/boodskap/tank-sensor), or `max_run_min`, stops the pump by itself when the tank is full. Keep the overflow pipe free in any case.
 - **The rest time, the count of starts and the memory of the red button** begin again after the unit itself restarts, for example without its battery.
-- `RESET_AT_MOTOR` in [`config.h`](firmware/pump_starter/config.h) keeps the page from starting after the red button. Leave it on.
+- `RESET_AT_MOTOR` in [`config.h`](firmware/pump_starter/config.h) keeps the page from starting after the red button, a trip, or a start or stop that was not obeyed. Leave it on.
 - **Privacy.** Orders and reports are signed, so they can't be forged without the key, but they are not encrypted.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
