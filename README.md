@@ -355,7 +355,7 @@ Press the test button of the earth-leakage protection every few months, as its m
 
 | Name | Meaning |
 |---|---|
-| `running` | the contactor is in, or the clamp sees more than about 1 A for 3 seconds although the contact says off |
+| `running` | the contactor is in, or the clamp sees more than about 1 A although the contact says off. After a stop it turns to 0 only when that current is gone too. **Missing while `mains_on` is 0**, because the unit can't see the contactor without its 24 V |
 | `remote_allowed` | the selector is on Remote |
 | `tripped` | the overload relay has tripped, or the control voltage is missing. A pressed emergency stop shows as `running` = 0 only |
 | `supply_fault` | the voltage is bad, or the dry-running relay sees no water |

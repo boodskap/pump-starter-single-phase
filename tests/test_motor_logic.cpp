@@ -89,6 +89,13 @@ int main() {
     r.in.currentKnown = true; r.in.currentMa = 9000; r.run(2000); CHECK(!r.c.running());
     r.run(7000); CHECK(r.c.running()); CHECK(r.c.notObeyed()); r.in.remote = true; r.ready(); CHECK(!r.start()); CHECK(r.c.refused() == Reason::kStillRunning);
     r.in.currentMa = 200; r.run(100); CHECK(!r.c.running()); CHECK(r.c.notObeyed()); r.turn(); CHECK(!r.c.notObeyed()); CHECK(r.start()); }
+  // One pole sticks and the contact opens: at no moment does it say that the motor is off
+  { Rig r; r.in.currentKnown = true; r.ready(); r.start(); r.in.currentMa = 9000; r.run(2000); r.stop();
+    for (int i = 0; i < 200; ++i) { r.run(50); CHECK(r.c.running()); }
+    CHECK(r.c.notObeyed()); r.in.currentMa = 0; r.run(100); CHECK(!r.c.running()); }
+  // A current that is measured a little late is no fault
+  { Rig r; r.in.currentKnown = true; r.ready(); r.start(); r.in.currentMa = 9000; r.run(2000); r.stop(); r.run(400); CHECK(r.c.running());
+    r.in.currentMa = 0; r.run(100); CHECK(!r.c.running()); r.run(10000); CHECK(!r.c.notObeyed()); CHECK(!r.c.waitsForReset()); }
   // Radio lost
   { Rig r; r.ready(); r.start(); r.run(2000); r.linked = false; r.run(14 * 60000); CHECK(r.c.permit()); r.run(2 * 60000);
     CHECK(!r.c.permit()); CHECK(r.c.stoppedBecause() == Reason::kLinkLost); }

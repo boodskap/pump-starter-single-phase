@@ -189,6 +189,10 @@ int main() {
   // Far more current than the clamp is made for is still a current
   play({{61000, [] { ask(kStart); p.amps = 100; }}, {70000, [] { CHECK(p.on); CHECK(value(kSensorFault) == 0); CHECK(value(kCurrent) > 20000); ask(kStop); p = Panel(); }}, {70600, [] {}}});
 
+  // Without its 24 V the unit can't see the contacts, so it doesn't say that the motor is off
+  play({{100, [] { p.remote = false; }}, {5000, [] { CHECK(value(kRunning) == 0); fakePower.USBREGSTATUS = 0; }},
+        {9000, [] { CHECK(value(kRunning) == -999); CHECK(value(kRemoteAllowed) == -999); CHECK(value(kMainsOn) == 0); fakePower.USBREGSTATUS = 1; p = Panel(); }}, {9100, [] {}}});
+
   // How long the motor is still held after the program stops changing the pin
   p.charge = 1;
   int held = 0;

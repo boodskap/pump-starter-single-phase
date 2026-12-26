@@ -80,7 +80,7 @@ class Control {
   // Stopped at the motor, tripped or not obeyed. Turning the selector away from Remote and back releases it.
   bool waitsForReset() const { return locked_; }
   // By the contact, or by the current if that says otherwise
-  bool running() const { return contact_ || flows_; }
+  bool running() const { return contact_ || flows_ || runsOn_; }
   // Did not start or stop as ordered, or runs although it may not. An electrician has to look. Once
   // it would not stop, this stays until somebody has turned the selector.
   bool notObeyed() const { return failedStart_ || wontStop_ || keptOn_; }
@@ -127,11 +127,14 @@ class Control {
       } else {
         stoppedAt_ = now;
         lastRun_ = now - ranFrom_;
+        // Off only counts once the current is gone too: one pole of the contactor may be stuck
+        runsOn_ = overFlow(in);
       }
       // Started at the starter itself, with the selector on Local
       if (contact_ && !permit()) count(now);
     }
 
+    if (in.contact || !overFlow(in)) runsOn_ = false;
     watchCurrent(in, now);
     watchReset(in, now);
 
@@ -220,8 +223,10 @@ class Control {
     return true;
   }
 
+  bool overFlow(const Inputs& in) const { return in.currentKnown && in.currentMa > settings.flowMa; }
+
   void watchCurrent(const Inputs& in, uint64_t now) {
-    if (in.contact || !in.currentKnown || in.currentMa <= settings.flowMa) {
+    if (in.contact || !overFlow(in)) {
       flowFrom_ = 0;
       flows_ = false;
     } else if (!flowFrom_) {
@@ -298,7 +303,7 @@ class Control {
 
   State state_ = State::kOff;
   Reason refused_ = Reason::kNone, stopped_ = Reason::kNone;
-  bool flows_ = false, holding_ = false, locked_ = false, keptOn_ = false;
+  bool flows_ = false, runsOn_ = false, holding_ = false, locked_ = false, keptOn_ = false;
   uint64_t flowFrom_ = 0, holdFrom_ = 0, awayFrom_ = 0;
   bool contact_ = false, dry_ = false, failedStart_ = false, wontStop_ = false;
   uint64_t since_ = 0, stoppedAt_ = 0, heardAt_ = 0, lowSince_ = 0, wrongSince_ = 0;

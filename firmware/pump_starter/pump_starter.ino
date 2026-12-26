@@ -187,8 +187,9 @@ void measure(sensorlink::Report& report, float) {
   auto& v = report.values;
   const bool known = !contactsLost;
   if (known) {
-    v.add(sensorlink::kRunning, control.running());
-    v.add(sensorlink::kRemoteAllowed, inputs.remote);
+    // Without its 24 V the unit sees every contact as open. On Local the pump may run all the same
+    if (toldMains || control.running()) v.add(sensorlink::kRunning, control.running());
+    if (toldMains) v.add(sensorlink::kRemoteAllowed, inputs.remote);
     // Without its 24 V the contacts say nothing about the motor's protection
     v.add(sensorlink::kTripped, toldMains && inputs.tripped);
     // Its relay is fed from behind the overload relay, so a trip opens this input too
