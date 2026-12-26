@@ -21,7 +21,7 @@ Homes, farms and housing societies where somebody walks to the pump only to pres
 
 ## What it does
 
-- **Starts and stops from the [LoRa Receiver's](https://github.com/boodskap/lora-receiver) web page** on your Wi-Fi, or with a wireless button.
+- **Starts and stops from the [LoRa Receiver's](https://github.com/boodskap/lora-receiver) web page** on your Wi-Fi, or with a [wireless button](https://github.com/boodskap/motor-button).
 - **From anywhere through [Boodskap](https://boodskap.io)**, an IoT platform, if you [switch that on](https://github.com/boodskap/lora-receiver#from-boodskap-from-anywhere) for this pump on the receiver's page. It is off at first. Orders over LoRaWAN are not possible yet.
 - **By itself, if you set a [rule](https://github.com/boodskap/lora-receiver#by-a-sensor-such-as-a-pump-by-the-level-in-a-tank)** on the receiver's page, such as "start when the [tank](https://github.com/boodskap/tank-sensor) is low, stop when it is nearly full". "The page" below always means Boodskap, the button and a rule too.
 - **Tells the truth about the pump.** "Running" comes from the contactor's own contact and from the measured current, never from the order.
