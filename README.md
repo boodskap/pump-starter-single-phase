@@ -21,12 +21,14 @@ Homes, farms and housing societies where somebody walks to the pump only to pres
 
 ## What it does
 
-- **Starts and stops from the [LoRa Receiver's](https://github.com/boodskap/lora-receiver) web page.** For now you have to be on the receiver's Wi-Fi, at home or on site. Orders from [Boodskap](https://boodskap.io), an IoT platform, or over LoRaWAN are not possible yet. Its readings go there already.
+- **Starts and stops from the [LoRa Receiver's](https://github.com/boodskap/lora-receiver) web page** on your Wi-Fi, or with a wireless button.
+- **From anywhere through [Boodskap](https://boodskap.io)**, an IoT platform, if you [switch that on](https://github.com/boodskap/lora-receiver#from-boodskap-from-anywhere) for this pump on the receiver's page. It is off at first. Orders over LoRaWAN are not possible yet.
+- **By itself, if you set a [rule](https://github.com/boodskap/lora-receiver#by-a-sensor-such-as-a-pump-by-the-level-in-a-tank)** on the receiver's page, such as "start when the [tank](https://github.com/boodskap/tank-sensor) is low, stop when it is nearly full". "The page" below always means Boodskap, the button and a rule too.
 - **Tells the truth about the pump.** "Running" comes from the contactor's own contact and from the measured current, never from the order.
 - **Looks for dry running** in three ways: by the current, by a longest run, and with a bought dry-running relay that works without our unit.
 - **Rests the pump for 5 minutes** between runs, for the reasons [below](#the-start-capacitor).
 - **Fails towards off.** On Remote, the pump can run only while a "permit" relay is held. If the program hangs, the supply goes or a wire to that relay breaks, it lets go.
-- **Stays off after a power cut** or a restart, until somebody starts it again. So a whole village's pumps don't start together.
+- **Stays off after a power cut** or a restart, until it gets a new start order. **With a rule, that can come by itself** after the 5 minutes of rest.
 - **Respects the red button.** After somebody pressed it, or the overload relay tripped, the page can't start the pump until somebody has turned the selector at the panel away from Remote and back. The same goes when the pump didn't start or stop as told. A press while the pump is off and no start is ordered can't be seen.
 - **Has a Local / Off / Remote selector.** On Local the two buttons work without the unit, and the overload, voltage and dry-running relays still protect the pump.
 - **Refuses strangers.** Each unit makes its own secret key. A recorded or delayed start order does nothing.
@@ -210,11 +212,11 @@ Never run a pump dry to test this. Do it again after the pump or a capacitor was
 |---|---|
 | The unit loses power, hangs or restarts | K1 lets go and the pump stops. It stays off |
 | The receiver or the radio fails | The pump stops after `link_loss_min`, 15 minutes at first |
-| The well runs dry, or the voltage is bad | LL stops the pump, or KV does after its delay, and K4 tells the unit. The page reports `supply_fault`, and can start the pump when it is over. The relays' own lights say which one it was |
+| The well runs dry, or the voltage is bad | LL stops the pump, or KV does after its delay, and K4 tells the unit. The page reports `supply_fault`, and can start the pump when it is over. **A rule then starts it by itself.** The relays' own lights say which one it was |
 | Dry, and no LL is fitted | Only the current and the longest run can stop it, and **the current may miss it** |
 | Somebody presses the red button and the page says Start | Refused until the selector was turned away from Remote and back. A press while the pump is off can't be seen, unless it is still held when the page says Start: then nothing starts, and the page is locked out too |
 | A short dip in the mains drops the contactor | The unit can take it for the red button or a trip, and then somebody has to go there. Where that happens often, a supply that holds the control circuit through dips is one for the electrician to plan |
-| Power cut and return | Stays off. The unit reports the cut from its battery |
+| Power cut and return | Stays off until a new order. The unit reports the cut from its battery. A rule can start the pump again after the rest |
 | Overload relay trips and resets itself | Stays off until the selector was turned. Set the overload relay to **manual** reset all the same |
 | The start switch in the capacitor box sticks | The current stays high and F1 has to trip. The unit has no check of its own for this |
 | A short circuit in the pump, its cable or a capacitor | Only Q0 clears it. KM can weld from it, so the electrician checks KM before power comes back |
@@ -342,6 +344,9 @@ Press the test button of the earth-leakage protection every few months, as its m
 | `normal_ma` | 0 | The pump's usual current in mA. **0 switches the check for running dry off**, so set it: see [Dry running](#dry-running) |
 | `dry_percent` | 75 | Below this share of `normal_ma` for 10 seconds, it takes the pump for dry and stops it. Find your own value |
 
+> [!CAUTION]
+> **Orders from Boodskap and automatic rules start a pump that nobody is looking at.** Put the warning signs up first. Anybody who can use your Board can start the pump, so be careful whom you invite. A tank that is filled by a rule needs an overflow. Use a `LINK_KEY` of your own in the receiver and the tank's sensor before you set a rule, and fit LL where the well can run dry. The stop on a Board works only if you allowed it, and only while the internet does.
+
 ### What it reports
 
 | Name | Meaning |
@@ -376,7 +381,7 @@ It is there to report a power cut. With the supply connected, the XIAO keeps a f
 - **The unit protects nothing by itself.** Overload relay, breaker, earth connection, earth-leakage protection, voltage relay and dry-running relay do their work without it. The check for running dry and the time limits are extras.
 - **The stop order needs radio.** The receiver repeats it for a minute. If there is no answer, go there.
 - **A pump that is started by hand on Local** runs without the unit's limits: no rest, no longest run, and no check of the current. Only F1, KV and LL watch it.
-- **It doesn't know how full the tank is.** Use a [tank sensor](https://github.com/boodskap/tank-sensor) to see that. Nothing stops the pump by itself yet when the tank is full, except `max_run_min`, so keep the overflow pipe free.
+- **It doesn't know how full the tank is.** Only a rule with a [tank sensor](https://github.com/boodskap/tank-sensor), or `max_run_min`, stops the pump by itself when the tank is full. Keep the overflow pipe free in any case.
 - **The rest time, the count of starts and the memory of the red button** begin again after the unit itself restarts, for example without its battery.
 - `RESET_AT_MOTOR` in [`config.h`](firmware/pump_starter/config.h) keeps the page from starting after the red button. Leave it on.
 - **Privacy.** Orders and reports are signed, so they can't be forged without the key, but they are not encrypted.
@@ -404,7 +409,7 @@ This is a proof of concept. A company that takes it further should at least do t
 - Two permit relays with forced-guided contacts that are checked against each other before each start.
 - One certified radio module on the board, signed updates by radio, and keys in a secure element.
 - A DIN rail housing with an outside antenna, plug-in terminals, and a supply on board from a certified module.
-- Orders from a phone through a server, with a login for each person and a record of who started what.
+- A record of who started what, and a second confirmation for starts from far away.
 
 **Ask a test lab about**
 - A risk assessment for the machine (ISO 12100) and its control circuit (IEC 60204-1). Whether a remote start is allowed at all depends on the machine.
