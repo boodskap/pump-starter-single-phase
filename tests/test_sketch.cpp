@@ -56,7 +56,9 @@ struct Step { uint32_t ms; std::function<void()> what; };
 std::vector<Step> plan;
 size_t nextStep = 0;
 uint32_t begunAt = 0;
+bool radioPartStuck = false;
 void vTaskDelay(uint32_t ticks) {
+  if (!radioPartStuck) radioPartRuns();
   for (uint32_t i = 0; i < ticks; i++) {
     fakeTicks++;
     p.charge *= 1 - 1 / 480.0;
@@ -213,6 +215,10 @@ int main() {
   int held = 0;
   while (p.charge > 0.4) { p.charge *= 1 - 1 / 480.0; held++; }
   CHECK(held < 1000);
+
+  // The radio part stands still while the motor runs: no stop order would be heard, so the motor stops
+  play({{302000, [] { CHECK(ask(kStart).result == kOrderTaken); }}, {307000, [] { CHECK(control.permit()); radioPartStuck = true; }}, {352000, [] { CHECK(control.permit()); }},
+        {369000, [] { CHECK(!control.permit()); radioPartStuck = false; p = Panel(); }}, {370000, [] {}}});
 
   // A weak battery matters only without the 24 V
   fakePower.USBREGSTATUS = 0;

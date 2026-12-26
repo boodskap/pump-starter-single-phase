@@ -80,7 +80,7 @@ About **₹5,000** for the unit and **₹15,000 to ₹20,000** for the panel, wi
 | Panel box | closed, earthed if it is metal, IP54 or better, roomy enough that mains and 24 V wires stay apart | 1,500 (est.) |
 | **Q0, breaker** | two poles, **against short circuits: never leave it out**, F1 can't do that. Sized by the electrician for the wires, for the pump's start (often D curve) and within what the makers of KM and F1 allow in front of them | 700 (est.) |
 | Q1, isolator | two poles, at least Q0's amperes, takes a padlock when off. If Q0 is approved as an isolator and takes a lock, it can be Q1 too | 600 (est.) |
-| Earth-leakage protection | 30 mA, two poles, at least Q0's amperes, in front of the panel. A breaker with it built in (RCBO) does both jobs. A long wet cable can leak enough to trip it. Then the electrician looks for the leak and doesn't take the protection out | 1,500 (est.) |
+| Earth-leakage protection | 30 mA, **type A**, without delay, two poles, at least Q0's amperes, in front of the panel. A breaker with it built in (RCBO) does both jobs. A long wet cable can leak enough to trip it. Then the electrician looks for the leak and doesn't take the protection out | 1,500 (est.) |
 | Wires and pump cable | thick enough for Q0's amperes, the heat in the panel and the length. Too thin a cable to a deep well costs voltage, and the pump may not start | by length |
 | Surge protector | advised where power comes on overhead lines, chosen for your earthing system | 1,000 (est.) |
 | KM, contactor | three poles, 230 V AC coil, AC-3 rating of at least 1.5 times the current on the plate, with one normally open contact for holding. For 20 A that is a 32 A one | 900 to 2,500 (est.) |
@@ -95,11 +95,11 @@ About **₹5,000** for the unit and **₹15,000 to ₹20,000** for the panel, wi
 | K3 "no trip" and K4 "voltage and water good" | two relays with a **230 V AC coil**, reinforced insulation between coil and contacts, one changeover pole that also switches 24 V DC at 5 mA well (gold-plated or bifurcated contacts) | 1,000 (est.) |
 | KV, voltage relay | single-phase, under- and over-voltage, contact closed while the voltage is good, with an adjustable delay. Its lower limit is set above the voltage at which KM, K3 and K4 surely pull in (often 85% of 230 V, so about 200 V) and within what the pump's maker allows. Below that KM can chatter and burn, and the pump runs hot | 1,000 (est.) |
 | LL, dry-running relay | see [Dry running](#dry-running). Contact closed while there is water, **also while the pump is off** | 1,500 (est.) |
-| 24 V DC supply | certified, isolated output (SELV), DIN rail, **0.3 to 1 A**, such as Mean Well HDR-15-24 ([DigiKey India](https://www.digikey.in/en/products/filter/industrial-din-rail-power-supplies/1064), ₹1,110 before tax). Fed **between the isolator and the contactor, never from before the isolator**, so that the isolator makes the whole panel dead | 1,310 |
-| F2 for the control circuit, and a breaker for the 24 V supply and the relays | 2 A for F2, and never more than the data sheets of K1, K2, S1, F1 and the buttons allow for their contacts: behind a bigger one, a contact can stay welded after a short. The other one as the supply's maker says | 300 (est.) |
+| 24 V DC supply | certified, isolated output (SELV), DIN rail, **0.3 to 1 A**, such as Mean Well HDR-15-24 ([DigiKey India](https://www.digikey.in/en/products/filter/industrial-din-rail-power-supplies/1064), ₹1,110 before tax). Fed **between the isolator and the contactor, never from before the isolator**, so that the isolator makes the whole panel dead. Its minus is not joined to earth | 1,310 |
+| F2 for the control circuit, and a breaker for the 24 V supply and the relays | 2 A for F2, and never more than the data sheets of K1, K2, KV, LL, S1, F1, KM's holding contact, the emergency stop and the buttons allow for their contacts: behind a bigger one, a contact can stay welded after a short. The other one as the supply's maker says | 300 (est.) |
 | Eight-core cable, 6 to 6.5 mm thick outside, 0.2 mm² or more per core, and a two-core cable of the same thickness | at most 10 m | 400 (est.) |
 
-KV and LL are strongly advised. Where the voltage is often low, KV is a must, and where the well can run dry, LL is. If one is missing, its two wires are joined. If both are missing, K4 goes too, and terminal V gets a bridge to 24.
+KV and LL are strongly advised. Where the voltage is often low, KV is a must, and where the well can run dry, LL is. If one is missing, its two wires are joined. If both are missing, K4 goes too, and terminal V gets a bridge to 24, both ends in the unit's own terminal. **Both need a plain relay contact as their output, with no suppressor across it.** An electronic output leaks enough to hold K4 in, and then the unit doesn't see that the water is gone.
 
 ### The start capacitor
 
@@ -156,9 +156,9 @@ There is also a [PDF to print](docs/wiring_diagram.pdf). Contact numbers are the
 
 | Terminal | Goes to | Closed or on means |
 |---|---|---|
-| 24 | one side of all coils and contacts below. Both 24 terminals are the same | |
-| P | coil of K1 | the pump may run on Remote |
-| S | coil of K2 | start, for under a second |
+| 24 | **plus:** the A1 side of both coils, and one side of the contacts below. Both 24 terminals are the same. **Take it only from here.** The contacts numbered 24 on S1 and K1 carry mains | |
+| P | coil of K1, A2 side | the pump may run on Remote |
+| S | coil of K2, A2 side. A relay or socket with a diode or light works only this way round | start, for under a second |
 | R | S1, a contact that closes on Remote | orders are allowed |
 | M | contactor KM, free normally open contact | the contactor is in |
 | T | K3, normally open contact | overload relay healthy, control voltage there |
@@ -170,7 +170,7 @@ There is also a [PDF to print](docs/wiring_diagram.pdf). Contact numbers are the
 1. Q0 → Q1 → KM 1-2 → F1 1-2 → back to KM 3 → KM 3-4 → F1 3-4 → capacitor box, live.
 2. Capacitor box, neutral → F1 6-5 → KM 6-5 → Q1.
 3. The clamp goes round the one wire between F1 and the capacitor box. Never round a whole cable: that reads nothing.
-4. The pump's earth is a wire of its own, besides the two or three that drive the motor. It goes to the panel's earth bar, and from there to the supply's earth. The metal box and the pipe, if it is metal, are joined to the same bar. No switch and no fuse in any of it.
+4. The pump's earth is a wire of its own, besides the two or three that drive the motor. It goes to the panel's earth bar, and from there to the supply's earth. The panel box, **the capacitor box**, a metal door and the pipe, if they are metal, are joined to the same bar. No switch and no fuse in any of it.
 
 **Control circuit,** all of it in the live wire, never in neutral:
 
@@ -213,6 +213,8 @@ Never run a pump dry to test this. Do it again after the pump or a capacitor was
 | What happens | What the design does |
 |---|---|
 | The unit loses power, hangs or restarts | K1 lets go and the pump stops. It stays off |
+| The unit's radio part stands still, while the rest works on | No order would get through any more, so K1 lets go within about a minute and the pump stops |
+| The wire at P touches the supply's minus | It is like a stuck K1: **a stop by radio does nothing.** At S, it is like a stuck K2. That is why the supply's minus must not be joined to earth, or a chafed wire on the panel's metal does the same |
 | The receiver or the radio fails | The pump stops after `link_loss_min`, 15 minutes at first |
 | The well runs dry, or the voltage is bad | LL stops the pump, or KV does after its delay, and K4 tells the unit. The page reports `supply_fault`, and can start the pump when it is over. **A rule then starts it by itself.** The relays' own lights say which one it was |
 | Dry, and no LL is fitted | Only the current and the longest run can stop it, and **the current may miss it** |
@@ -223,14 +225,15 @@ Never run a pump dry to test this. Do it again after the pump or a capacitor was
 | Overload relay trips and resets itself | Stays off until the selector was turned away from Remote for a second, **with the overload relay already reset**. Set the overload relay to **manual** reset all the same |
 | The 24 V wire to all the panel's contacts is loose | K1 lets go and stays off. What was locked stays locked, because the selector only counts while T and V are closed |
 | **Only the wire at R is loose** | K1 lets go too. But the unit takes that for the selector, so after a second it releases a lock. **Have a panel that stops now and then for no reason looked at, with the isolator locked** |
-| The start switch in the capacitor box sticks | The current stays high and F1 has to trip. The unit has no check of its own for this |
+| The start switch in the capacitor box sticks | The current stays high. **F1 may trip too late: the capacitor can burst, and the winding can burn.** Keep the box closed, and isolate a pump that hums or sounds different. The unit has no check of its own for this |
+| KV's or LL's contact sticks | That protection is gone, on Local too, and nothing reports it. Test both once a year (below) |
 | A short circuit in the pump, its cable or a capacitor | Only Q0 clears it. KM can weld from it, so the electrician checks KM before power comes back |
 | A capacitor fails | The motor hums and doesn't turn, or runs hot. The unit sees current and says `running`. F1 has to trip |
 | The clamp's wire breaks | The unit reports `sensor_fault` if `normal_ma` is set, and goes on **without its check for running dry** |
-| K2 sticks | A stop from the page still works, and `not_obeyed` can't see the fault. **After a short press of the red button the pump can start again for up to a second,** until K1 lets go, so **hold the button for 2 seconds, and turn the selector to Off**. Test K2 once a year (below) |
-| **K1's contact sticks** | **A stop by radio does nothing.** The unit reports `not_obeyed`. The red button, the selector and the isolator still work. After that the page can't start the pump until the selector was turned. **Don't turn it back to Remote before an electrician has changed K1** |
+| K2 sticks | A stop from the page still works, and `not_obeyed` can't see the fault. **After a short press of the red button the pump can start again for up to a second,** until K1 lets go. **After a very short tap, under about 0.2 seconds, it can simply run on, and the unit notices nothing.** So **hold the button for 2 seconds, and turn the selector to Off**. Test K2 once a year (below) |
+| **K1's contact sticks** | **A stop by radio does nothing, and the green button can start the pump on Remote.** The unit reports `not_obeyed`. The red button, the selector and the isolator still work. After that the page can't start the pump until the selector was turned. **Don't turn it back to Remote before an electrician has changed K1** |
 | **The Local contact of the selector sticks** | **Neither the selector nor a stop by radio stops the pump, and the green button starts it in every position.** The red button, F1, KV, LL and the isolator still work. The unit reports `not_obeyed` when a stop fails. Test it once a year (below) |
-| **The green button or the contactor's holding contact sticks** | **On Local the pump starts by itself:** when somebody turns the selector to Local, when the red button is let go, and when the power, the water or the voltage comes back. On Remote it starts only with an order. Test it once a year (below) |
+| **The green button or the contactor's holding contact sticks** | **On Local the pump starts by itself:** when somebody turns the selector to Local, when the red button is let go, and when the power, the water or the voltage comes back. On Remote it starts only with an order, but there a short tap on the red button can let it run on. Test it once a year (below) |
 | **A control wire behind the red button touches a live wire** | **The pump can start by itself, and in the worst place only the isolator stops it.** The red button, the emergency stop, the overload relay, KV, LL and the selector may do nothing any more. Lock the isolator until the wire is repaired. **Lead all wires behind the red button apart from those that are always live.** The tests of the red button, when fitting and later, show it |
 | **The contactor itself sticks** | **Nothing but the isolator or breaker stops the pump.** The unit reports `not_obeyed`. It does that only after a stop from the page or by itself, with the selector left on Remote. If the pump runs on after the red button or on Off, no alarm comes. **Lock the isolator until the contactor has been changed: when it is switched on again, the pump runs at once.** |
 | **One or two of its three poles stick** | The pump stops, because all three are in one line, and **nobody notices, but the pump's wires can still be live.** That is why the isolator comes first. Test it once a year (below) |
@@ -262,8 +265,8 @@ This product needs its circuit board. The permit circuit is too important for a 
 3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Never plug it straight onto the XIAO here. Fit the antenna.
 4. Check with a meter that BAT+ and GND, 3V3 and GND, 5V and GND, and SUPPLY + and − are not joined.
 5. Give it power from USB first, without the lithium cell and with nothing on the terminals. Load the program. Take USB off.
-6. Check the pack's polarity with a meter, and plug it in.
-7. Cut all soldered pins under the board to 2 mm or less. Lay the board on the case's four posts and hold it with four **M2 × 5 mm** screws. Longer ones can come through the floor.
+6. Cut all soldered pins under the board to 2 mm or less. Lay the board on the case's four posts and hold it with four **M2 × 5 mm** screws. Longer ones can come through the floor.
+7. Check the pack's polarity with a meter, and plug it in.
 
 The computer found no part of the board in the way in the case. The heights of the radio board's socket (8.5 mm) and pins are our estimates, and leave little room under the lid, so measure a kit before you order boards.
 
@@ -272,7 +275,7 @@ The EXTENSION pins are for the later products of this family. Leave them free.
 ## Loading the firmware
 
 > [!WARNING]
-> Take the terminals SUPPLY **and** PANEL off before you connect the XIAO to a computer. **Fit the antenna before you power the radio.**
+> Never connect the XIAO to a computer while wires are on the terminals SUPPLY or PANEL. For an update of a unit that is fitted, the electrician locks the isolator off, and undoes and insulates them. **Fit the antenna before you power the radio.**
 
 1. In the Arduino IDE's Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
@@ -283,28 +286,30 @@ You don't change `LINK_KEY` for this product. It isn't used.
 
 ## Putting it together
 
-Finish all the soldering before the LiPo cell goes in.
+Finish all the soldering before the LiPo cell goes in, and **never cut or solder on the board while the pack is plugged in.**
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening, and crimp the BATTERY plug on.
 2. Keep the four wall screw holes free: two are beside the board, and two are under the pack. Lay the antenna flat along a side wall.
-3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, do not solder onto the cell itself, and if its plug has to go, change **one wire at a time**.
+3. Wire the pack: first OUT+ and OUT− to the flat half of the contacts, and the cell last, red to B+ and black to B−. Keep the cell's bare wires apart all the time, do not solder onto the cell itself, and if its plug has to go, change **one wire at a time**.
 4. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 
 ## Testing it on the table
 
 **Do this before any electrician comes.** You need the 24 V supply, two 24 V relays as K1 and K2, and four switches from 24 to R, M, T and V. Feed all four switches by **one** wire from 24, because one test takes it out. No mains.
 
-**Whenever K1 lets go, open M within a second,** as a contactor would, unless the table says otherwise. If you are later than 2 seconds, the unit asks for a turn of the selector (R open for 2 seconds) before the next start.
+**Two rules, or the tests prove nothing.** Press Start only when the rest is over, a minute after the last stop: before that, every unit refuses. And read the reason on the page: a locked unit says "It was stopped at the motor, or its protection tripped", and nothing else counts as a lock.
+
+**Whenever K1 lets go, open M at once,** as a contactor would, unless the table says otherwise. "Drop K1" means within a second. If M opens later than 2 seconds after the stop, the unit asks for a turn of the selector (R open for 2 seconds) before the next start.
 
 | Do this | It should |
 |---|---|
 | Close R, T and V, and open M. Press the XIAO's reset button, wait until the page hears the unit, and press Start within the first minute | refuse: the pump has to rest for 5 minutes after the unit starts. **Set `rest_s` to 60 for these tests, and back to 300 after them** |
 | Press Start after a minute | pull K1, then K2 for under a second. If you don't close M within 5 seconds, K1 lets go, the page shows `not_obeyed`, and a new start is refused |
 | Open R for 2 seconds and close it. Start again after the rest, and close M | keep K1 and report `running` |
-| Press Stop | drop K1 at once. Open M |
+| Press Stop | drop K1. Open M |
 | While it runs, open R | drop K1, and stay off when you close it again |
 | While it runs, open V and right after it M (no water) | drop K1 and report `supply_fault`. Close V again: it stays off, and a start from the page works after the rest |
-| While it runs, open M for 5 seconds (the red button), or T (a trip) | drop K1, and refuse a start until you have closed T again and then opened R for 2 seconds |
+| While it runs, open M **and leave it open** (the red button). In a second run, open T and right after it M (a trip) | drop K1, and refuse a start after the rest until you have closed T again and then opened R for 2 seconds |
 | Lock it like that again. With M open, take out the one wire that feeds the four switches for 5 seconds, and put it back (a loose 24 V wire) | still refuse a start until you have opened R alone for 2 seconds |
 | While it runs, leave M closed and press Stop. Wait 6 seconds, then open M (K1 stuck, and somebody at the red button) | report `not_obeyed`, and refuse a start until you have opened R for 2 seconds |
 | While it runs, pull the 24 V | drop K1, and report `mains_on` = 0 from the battery |
@@ -319,24 +324,24 @@ Finish all the soldering before the LiPo cell goes in.
 
 1. The electrician switches the supply off, locks it and proves it dead. If there is an old pump panel, its capacitors are discharged too.
 2. Screw the case to the wall with **all four** screws, cables downward. Lay both cables in their grooves, and screw a cable bar down on each until it can't be pulled through. The clamp's thin lead comes in through the small hole between them. A cable tie through the tunnel under it holds it.
-3. The panel is built and wired as in the diagram. The 24 V wires stay apart from the mains wires, in their own sleeve or duct. The electrician checks with the data sheets that mains and 24 V have protective separation inside K1 to K4, S1 and KM.
+3. The panel is built and wired as in the diagram. The 24 V wires stay apart from the mains wires, in their own sleeve or duct. The electrician checks with the data sheets that mains and 24 V have protective separation inside K1 to K4, S1 and KM. The clamp closes round a wire with undamaged insulation and one more sleeve made for 230 V, and its lead runs in such a sleeve too, away from all mains terminals.
    With a meter and no power, S1's four contacts are checked in all three positions: Local closes only 13-14, Remote closes the other three, Off closes none. With S1 on Off, the green button's two terminals are open until it is pressed.
 4. F1 is set to the current on the motor's plate, never above it. KV's delay is set longer than the pump takes to start, because starting pulls the voltage down.
-5. The electrician tests the protection: live and neutral are not swapped, the earth is good from the pump and the box to the supply, the pump and its cable have good insulation, and the earth-leakage protection trips by its button and with a tester.
+5. **Nobody is in the well or tank, the signs of step 6 are up, and the selector is on Off.** The electrician tests the protection: live and neutral are not swapped, the earth is good from the pump and the box to the supply, the pump and its cable have good insulation, and the earth-leakage protection trips by its button and with a tester.
 6. The warning signs go on the pump, the panel and the well.
-7. **Take the pump's wires off and insulate their ends,** and then try the control circuit on Local, Off and Remote: green, red, F1's test button, emergency stop, LL's and KV's contact, start and stop from the page. The green button must do nothing on Off, and nothing on Remote while the page has not started the pump. **On Local, press red and let go: the contactor must stay out until green is pressed.** Then, **on Local, bridge R to 24 and press Start on the page: K1 and K2 pull, and the contactor must not.** Take the bridge out.
-8. Connect the pump. Start it on Local first, and compare the current with the plate. **If it hums and doesn't turn, press the red button within a second or two.** If the electrician can measure it safely, check that the start capacitor's current stops after the start.
-9. On Remote with the pump running, press the red button. The pump has to stop, and stay off when you let go. Then wait 3 seconds, turn the selector to Off for 2 seconds and back to Remote, and start again from the page after the rest, because the second test proves nothing on a pump that is already off. Press F1's test button: the pump has to stop, and the page has to show **`tripped`**. Reset F1, and turn the selector to Off and back.
+7. **Isolate, lock, prove dead, and discharge the capacitors.** Take the two wires to the capacitor box off at F1 (4 and 6) and insulate their ends. No capacitor box? Then take the pump's wires off there. Close the panel, switch on, and try the control circuit on Local, Off and Remote: green, red, F1's test button, emergency stop, LL's and KV's contact, start and stop from the page. The green button must do nothing on Off, and nothing on Remote while the page has not started the pump. **On Local, press red and let go: the contactor must stay out until green is pressed.** **Before each of these tests the contactor has to be in.** On Remote, after the red button, the emergency stop or the overload relay, wait 3 seconds, turn the selector to Off for 2 seconds and back, and wait for the rest before you start again. **The last test needs a bridge from R to 24. Isolate, lock and prove dead before you put it in, and again before you take it out. It goes into the unit's own terminal PANEL, never into the panel: the contacts numbered 24 there carry mains.** With the selector on Local and the rest over, press Start on the page: K1 and K2 pull, K2 lets go within a second and K1 after about 5, and the contactor must not pull. If the relays don't pull, the test doesn't count. Take the bridge out.
+8. **Isolate, lock, prove dead, and discharge the capacitors.** Connect the wires again. Nobody is in the well or tank. Start it on Local first, and compare the current with the plate. **If it hums and doesn't turn, press the red button within a second or two.** If the electrician can measure it safely, check that the start capacitor's current stops after the start.
+9. On Remote with the pump running, press the red button. The pump has to stop, and stay off when you let go. Then wait 3 seconds, turn the selector to Off for 2 seconds and back to Remote, and start again from the page after the rest, because the second test proves nothing on a pump that is already off. Press F1's test button: the pump has to stop, and the page has to show **`tripped`**. Reset F1, **and then** turn the selector to Off for 2 seconds and back.
 10. Do the steps under [Dry running](#dry-running).
 
 **Before you turn the selector from Remote to Local, stop the pump.** Turned quickly, the contactor may not drop out, and the pump runs on without the unit's limits.
 
 Press the test button of the earth-leakage protection every few months, as its maker says.
 
-**Once a year,** by the electrician: repeat steps 5 and 9. With the pump stopped, press the green button with the selector on Off, and then on Remote: the pump must not start. Turn the selector to Local, press the red button and let go: the pump must stay off until green is pressed. Then, with the pump stopped by the page and the selector on Remote,
+**Once a year,** by the electrician: repeat steps 5 and 9. With the pump stopped, press the green button with the selector on Off, and then on Remote: the pump must not start. Turn the selector to Local, press the red button and let go: the pump must stay off until green is pressed. **Start it on Local, and make the emergency stop, KV and LL open, one after the other, as their makers say: the pump has to stop each time.** Then stop the pump by the page, and
 
-- take the unit's 24 V supply off, and check that K1 and K2 are open.
-- isolate, lock off, prove dead and discharge, and measure that **each of KM's three poles** is open.
+- isolate, lock off, prove dead and discharge **first**. Never measure with only the 24 V off: mains is still there.
+- measure that K1's contacts 11-14 and 21-24, K2's contact 11-14 and **each of KM's three poles** are open.
 - look for swollen or leaking capacitors.
 
 ## Setting it up
@@ -376,7 +381,7 @@ Press the test button of the earth-leakage protection every few months, as its m
 
 **`running` = 0 does not mean that the pump is safe to touch.**
 
-With a LoRaWAN gateway the unit can report, but it takes no orders there and stops a running pump at `link_loss_min`. Use the home receiver. [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) is for the reports.
+With a LoRaWAN gateway the unit can report, but it takes no orders there. The change to it restarts the unit, so a running pump stops. Use the home receiver. [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) is for the reports.
 
 ## Its battery
 
