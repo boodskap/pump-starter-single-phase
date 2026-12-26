@@ -187,8 +187,11 @@ void measure(sensorlink::Report& report, float) {
   auto& v = report.values;
   const bool known = !contactsLost;
   if (known) {
-    // Without its 24 V the unit sees every contact as open. On Local the pump may run all the same
-    if (toldMains || control.running()) v.add(sensorlink::kRunning, control.running());
+    // Without its 24 V the unit sees every contact as open, and with the contacts' own 24 V wire off too. On
+    // Local the pump may run all the same, so then nothing is said about it. V may be a bridge at the
+    // unit's own terminals, so a closed V proves nothing.
+    const bool sees = contacts.remote || contacts.runs || contacts.healthy;
+    if ((toldMains && sees) || control.running()) v.add(sensorlink::kRunning, control.running());
     if (toldMains) v.add(sensorlink::kRemoteAllowed, inputs.remote);
     // Without its 24 V the contacts say nothing about the motor's protection
     v.add(sensorlink::kTripped, toldMains && inputs.tripped);

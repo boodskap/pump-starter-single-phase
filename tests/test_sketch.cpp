@@ -179,6 +179,9 @@ int main() {
     play({{61000, [] { ask(kStart); }}, {63000, [] { CHECK(p.on); p.redButton = true; }}, {64000, [] { p.redButton = false; }}, {130000, [bridge] { CHECK(ask(kStart).why == kStoppedHere); p.bridgedV = bridge; p.wireOff = true; }},
           {140000, [] { CHECK(value(kNotObeyed) == 0); p.wireOff = false; }}, {142000, [] { CHECK(!p.on); CHECK(ask(kStart).why == kStoppedHere); p.remote = false; }}, {144000, [] { p.remote = true; }},
           {145000, [] { CHECK(ask(kStart).result == kOrderTaken); }}, {147000, [] { CHECK(p.on); p = Panel(); }}, {147100, [] {}}});
+  // On Local, with nothing seen of the current: the loose wire must not turn a running motor into "off"
+  play({{100, [] { p.remote = false; p.on = true; }}, {30000, [] { CHECK(value(kRunning) == 1); p.clampOff = true; p.bridgedV = true; p.wireOff = true; }}, {40000, [] { CHECK(p.on); CHECK(value(kRunning) == -999); CHECK(value(kMainsOn) == 1); p.wireOff = false; }},
+        {41000, [] { CHECK(value(kRunning) == 1); p = Panel(); }}, {41100, [] {}}});
   // The unit restarts while the contactor is in. It lets go with the permit relay: no false alarm
   p.on = true;
   p.charge = 1;

@@ -306,7 +306,7 @@ Finish all the soldering before the LiPo cell goes in.
 | Lock it like that again. Then open R, M, T and V together for 5 seconds (a loose 24 V wire), and close all but M again | still refuse a start until you have opened R alone for 2 seconds |
 | While it runs, leave M closed and press Stop. Wait 6 seconds, then open M (K1 stuck, and somebody at the red button) | report `not_obeyed`, and refuse a start until you have opened R for 2 seconds |
 | While it runs, pull the 24 V | drop K1, and report `mains_on` = 0 from the battery |
-| While it runs, switch the receiver off | drop K1 after 15 minutes. Set `link_loss_min` to 1 for this test, and back again |
+| While it runs, switch the receiver off | drop K1 after 15 minutes. Set `link_loss_min` to 3 for this test, and back again |
 | While it runs, press the XIAO's reset button | drop K1 within about a second, and stay off |
 
 **If any of these fails, do not connect it to a pump.**
@@ -348,7 +348,7 @@ Press the test button of the earth-leakage protection every few months, as its m
 | `period_s` | 60 | Time between reports. A change is told at once |
 | `rest_s` | 300 | Least rest between a stop and the next start, in seconds. [Why so long](#the-start-capacitor) |
 | `most_starts` | 20 | Most starts in 24 hours |
-| `link_loss_min` | 15 | Off after this many minutes without the receiver. 0 keeps it running: only for a pump that does no harm when it runs on |
+| `link_loss_min` | 15 | Off after this many minutes without the receiver. **At least 3 times `period_s`**, or it stops by itself with the receiver there. 0 keeps it running: only for a pump that does no harm when it runs on |
 | `proof_s` | 5 | The contactor has to follow within this time |
 | `max_run_min` | 60 | The longest run, in minutes |
 | `normal_ma` | 0 | The pump's usual current in mA. **0 switches the check for running dry off**, so set it: see [Dry running](#dry-running) |
@@ -361,7 +361,7 @@ Press the test button of the earth-leakage protection every few months, as its m
 
 | Name | Meaning |
 |---|---|
-| `running` | the contactor is in, or the clamp sees more than about 1 A although the contact says off. After a stop it turns to 0 only when that current is gone too. **Missing while `mains_on` is 0**, because the unit can't see the contactor without its 24 V |
+| `running` | the contactor is in, or the clamp sees more than about 1 A although the contact says off. After a stop it turns to 0 only when that current is gone too. **Missing while `mains_on` is 0**, or while the 24 V wire to the contacts is loose, because the unit can't see the contactor without its 24 V |
 | `remote_allowed` | the selector is on Remote |
 | `tripped` | the overload relay has tripped, or the control voltage is missing. A pressed emergency stop shows as `running` = 0 only |
 | `supply_fault` | the voltage is bad, or the dry-running relay sees no water |
