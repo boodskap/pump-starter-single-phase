@@ -42,6 +42,7 @@ struct Settings {
   uint32_t normalMa = 0;       // 0 = no protection against running dry
   uint32_t dryPercent = 60;
   uint32_t startPulseMs = 800;
+  uint32_t releaseMs = 2000;   // a healthy starter lets go within this time after the permit
   uint32_t flowMa = 1000;      // more than this means that the motor has power, whatever the contact says
   bool resetThere = true;      // after the red button or a trip, only the selector at the motor allows a new start
 };
@@ -158,7 +159,11 @@ class Control {
         }
         break;
       case State::kStopping:
-        if (!contact_) enter(State::kOff, now);
+        if (!contact_) {
+          // It let go so late that somebody at the motor may have done it, with the permit relay stuck
+          if (now - since_ > settings.releaseMs) hold(now);
+          enter(State::kOff, now);
+        }
         break;
       case State::kOff:
         break;

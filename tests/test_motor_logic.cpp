@@ -49,6 +49,15 @@ int main() {
     r.in.contact = false; r.run(100); r.ready(); CHECK(r.c.notObeyed()); CHECK(!r.start()); CHECK(r.c.refused() == Reason::kResetThere);
     r.in.power = r.in.remote = false; r.run(5000); r.in.power = r.in.remote = true; r.run(100); CHECK(!r.start()); CHECK(r.c.notObeyed());
     r.welded = false; r.turn(); CHECK(!r.c.notObeyed()); CHECK(r.start()); }
+  // The same, but pressed before the unit has noticed that the motor doesn't stop
+  { Rig r; r.ready(); r.start(); r.run(2000); r.welded = true; r.stop(); r.run(3000); CHECK(!r.c.notObeyed());
+    r.in.contact = false; r.ready(); CHECK(!r.start()); CHECK(r.c.refused() == Reason::kResetThere); r.turn(); CHECK(r.start()); }
+  // A power cut just after the page's stop asks for no visit
+  { Rig r; r.ready(); r.start(); r.run(2000); r.welded = true; r.stop(); r.run(3000); r.in.contact = false; r.run(500);
+    r.in.power = r.in.remote = r.in.supplyOk = false; r.run(60000); r.in.power = r.in.remote = r.in.supplyOk = true; r.welded = false;
+    r.ready(); CHECK(!r.c.waitsForReset()); CHECK(r.start()); }
+  // A healthy starter that lets go within the time doesn't lock
+  { Rig r; r.ready(); r.start(); r.run(2000); r.welded = true; r.stop(); r.run(1500); r.welded = false; r.ready(); CHECK(r.start()); }
   // Without the reset at the motor, all of this clears by itself
   { Rig r; r.c.settings.resetThere = false; r.ready(); r.start(); r.run(2000); r.welded = true; r.stop(); r.run(6000); CHECK(r.c.notObeyed());
     r.welded = false; r.run(200); CHECK(!r.c.notObeyed()); r.ready(); CHECK(r.start()); }
